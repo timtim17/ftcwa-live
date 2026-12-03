@@ -40,6 +40,11 @@ pub const ALL_STREAMS: phf::Map<&'static str, phf::Map<&'static str, &'static st
         "turing" => "https://www.youtube.com/live/dZFoU0z7dzk",
         "agnesi-lm2" => "https://www.youtube.com/live/YhJlISBYhHU",
         "agnesi" => "https://www.youtube.com/live/YhJlISBYhHU",
+        // Week 6
+        "feynman" => "https://www.youtube.com/live/6zi8sC0yzSk",
+        "feynman-playlist" => "https://www.youtube.com/playlist?list=PLZuKTEvCoahk",
+        "pasteur" => "https://www.youtube.com/live/pTTtFlzkymI",
+        "pasteur-playlist" => "https://www.youtube.com/playlist?list=PLRRd-hieu1Ts",
     },
     "2026" => phf_map! {
         //Weekend 1
@@ -253,8 +258,8 @@ macro_rules! generate_links {
 const BIOBUZZ_INDEX: &str = generate_links!(
     "FTC Washington BIOBUZZ Streams",
     ("League Meet 1 - Complete", "/biobuzz/lm1"),
-    ("League Meet 2 - In Progress", "/biobuzz/lm2")
-    // ("League Tournaments - In Progress", "/decode/lt"),
+    ("League Meet 2 - Complete", "/biobuzz/lm2"),
+    ("League Tournaments - In Progress", "/biobuzz/lt")
     // ("Super Qualifiers - Coming Soon", "/decode/sq"),
     // ("Washington State Championship - Coming Soon", "/decode/state")
 );
@@ -281,6 +286,13 @@ pub const STATIC_PAGES: phf::Map<&'static str, &'static str> = phf_map! {
         ("Lamarr League Meet 2", "/2027/lamarr-lm2"),
         ("Turing League Meet 2", "/2027/turing-lm2"),
         ("Agnesi League Meet 2", "/2027/agnesi-lm2")
+    ),
+    "biobuzz/lt" => generate_links!(
+        "FTC Washington BIOBUZZ Streams - League Tournaments",
+        ("Feynman League Tournament Stream (12/5)", "/2027/feynman"),
+        ("Feynman - Match Playlist", "/2027/feynman-playlist"),
+        ("Pasteur League Tournament Stream (12/6)", "/2027/pasteur"),
+        ("Pasteur - Match Playlist", "/2027/pasteur-playlist")
     ),
     "2026" => generate_links!(
         "FTC Washington Decode Streams",
