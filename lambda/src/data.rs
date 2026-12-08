@@ -45,6 +45,13 @@ pub const ALL_STREAMS: phf::Map<&'static str, phf::Map<&'static str, &'static st
         "feynman-playlist" => "https://www.youtube.com/playlist?list=PLZuKTEvCoahk",
         "pasteur" => "https://www.youtube.com/live/pTTtFlzkymI",
         "pasteur-playlist" => "https://www.youtube.com/playlist?list=PLRRd-hieu1Ts",
+        // Week 7
+        "watt" => "https://www.youtube.com/watch?v=pm2NeNH-0wA",
+        "watt-playlist" => "https://www.youtube.com/playlist?list=PLbv5YoaFVb-A",
+        "wu" => "https://www.youtube.com/watch?v=o5qMvKiB7Hc",
+        "wu-playlist" => "https://www.youtube.com/playlist?list=PLA-IX_JXoDhM",
+        "hawking" => "https://www.youtube.com/watch?v=fgnPuEnpmZs",
+        "hawking-playlist" => "https://www.youtube.com/playlist?list=PLV7_iqh8vvl8",
     },
     "2026" => phf_map! {
         //Weekend 1
@@ -292,7 +299,13 @@ pub const STATIC_PAGES: phf::Map<&'static str, &'static str> = phf_map! {
         ("Feynman League Tournament Stream (12/5)", "/2027/feynman"),
         ("Feynman - Match Playlist", "/2027/feynman-playlist"),
         ("Pasteur League Tournament Stream (12/6)", "/2027/pasteur"),
-        ("Pasteur - Match Playlist", "/2027/pasteur-playlist")
+        ("Pasteur - Match Playlist", "/2027/pasteur-playlist"),
+        ("Watt League Tournament Stream (12/12)", "/2027/watt"),
+        ("Watt - Match Playlist", "/2027/watt-playlist"),
+        ("Wu League Tournament Stream (12/12)", "/2027/wu"),
+        ("Wu - Match Playlist", "/2027/wu-playlist"),
+        ("Hawking League Tournament Stream (12/13)", "/2027/hawking"),
+        ("Hawking - Match Playlist", "/2027/hawking-playlist")
     ),
     "2026" => generate_links!(
         "FTC Washington Decode Streams",
