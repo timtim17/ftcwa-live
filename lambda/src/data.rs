@@ -52,6 +52,8 @@ pub const ALL_STREAMS: phf::Map<&'static str, phf::Map<&'static str, &'static st
         "wu-playlist" => "https://www.youtube.com/playlist?list=PLA-IX_JXoDhM",
         "hawking" => "https://www.youtube.com/watch?v=fgnPuEnpmZs",
         "hawking-playlist" => "https://www.youtube.com/playlist?list=PLV7_iqh8vvl8",
+        "curie-1" => "https://www.youtube.com/watch?v=bT_saacrYdc",
+        "curie-2" => "https://www.youtube.com/watch?v=qbKrCsdIN2U",
     },
     "2026" => phf_map! {
         //Weekend 1
@@ -304,6 +306,8 @@ pub const STATIC_PAGES: phf::Map<&'static str, &'static str> = phf_map! {
         ("Watt - Match Playlist", "/2027/watt-playlist"),
         ("Wu League Tournament Stream (12/12)", "/2027/wu"),
         ("Wu - Match Playlist", "/2027/wu-playlist"),
+        ("Curie League Tournament Stream (12/12) - Field 1", "/2027/curie-1"),
+        ("Curie League Tournament Stream (12/12) - Field 2", "/2027/curie-2"),
         ("Hawking League Tournament Stream (12/13)", "/2027/hawking"),
         ("Hawking - Match Playlist", "/2027/hawking-playlist")
     ),
