@@ -4,7 +4,7 @@ import * as cloudfront from 'aws-cdk-lib/aws-cloudfront';
 import { Construct } from 'constructs';
 import { FunctionUrlOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
-import { RetentionDays } from 'aws-cdk-lib/aws-logs';
+import * as logs from 'aws-cdk-lib/aws-logs';
 import { RustFunction } from 'cargo-lambda-cdk';
 
 interface FTCWALiveStackProps extends cdk.StackProps {
@@ -16,10 +16,14 @@ export class FTCWALiveStack extends cdk.Stack {
     super(scope, id, props);
 
     // create Lambda
+    const logGroup = new logs.LogGroup(this, 'RocketRouterLogGroup', {
+        retention: logs.RetentionDays.THREE_DAYS,
+        removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
     const rocketFn = new RustFunction(this, 'RocketRouterFunction', {
         manifestPath: './lambda',
         architecture: lambda.Architecture.ARM_64,
-        logRetention: RetentionDays.THREE_DAYS,
+        logGroup,
         bundling: {
             cargoLambdaFlags: [
                 '-F',

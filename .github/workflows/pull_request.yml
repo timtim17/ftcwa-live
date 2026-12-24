@@ -33,7 +33,7 @@ jobs:
           FORCE_COLOR: 0
         run: |
           set -o pipefail
-          bun cdk diff 2>&1 | tee cdk-diff.txt
+          bun cdk diff --method=template 2>&1 | tee cdk-diff.txt
           truncate -s "<60000" cdk-diff.txt
 
       - name: Post CDK Diff PR comment
