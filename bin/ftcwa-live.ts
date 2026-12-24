@@ -1,5 +1,4 @@
-#!/usr/bin/env node
-import 'source-map-support/register';
+#!/usr/bin/env bun
 import * as cdk from 'aws-cdk-lib';
 import { FTCWALiveStack } from '../lib/ftcwa-live-stack';
 import { CertificateStack } from '../lib/certificate-stack';
