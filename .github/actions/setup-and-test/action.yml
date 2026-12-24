@@ -1,0 +1,33 @@
+name: Setup and Test
+description: Restore Cargo cache, install tools, run Rust tests, and install Bun dependencies
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Cargo dependencies
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cargo/registry/index/
+          ~/.cargo/registry/cache/
+          ~/.cargo/git/db/
+          lambda/target/
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: ${{ runner.os }}-cargo-
+
+    - name: Install cargo-lambda
+      uses: taiki-e/install-action@v2
+      with:
+        tool: cargo-lambda
+
+    - uses: mlugg/setup-zig@v2
+
+    - name: Run lambda tests
+      shell: bash
+      run: cargo test
+      working-directory: ./lambda
+
+    - uses: oven-sh/setup-bun@v2
+
+    - shell: bash
+      run: bun ci

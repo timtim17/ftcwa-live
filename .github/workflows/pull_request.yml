@@ -3,7 +3,7 @@ name: Dry Run Build
 on:
   pull_request:
     branches:
-    - main
+      - main
 
 env:
   CARGO_TERM_COLOR: always
@@ -11,36 +11,48 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     env:
       FORCE_COLOR: 1
     steps:
-        - uses: actions/checkout@v4
-        - name: Cache dependencies
-          uses: actions/cache@v4
-          with:
-            path: |
-              ~/.cargo/bin/
-              ~/.cargo/registry/index/
-              ~/.cargo/registry/cache/
-              ~/.cargo/git/db/
-              target/
-            key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-        - name: Run tests
-          run: cargo test
-          working-directory: ./lambda
-        - name: Setup Node.js environment
-          uses: actions/setup-node@v4.0.0
-          with:
-            node-version: lts/*
-            cache: "npm"
-        - name: Install dependencies
-          run: npm ci
-        - name: Configure aws credentials
-          uses: aws-actions/configure-aws-credentials@v4.0.1
-          with:
-            aws-access-key-id: ${{ secrets.AWS_READ_ONLY_ACCESS_KEY_ID }}
-            aws-secret-access-key: ${{ secrets.AWS_READ_ONLY_ACCESS_KEY_SECRET }}
-            aws-region: 'us-west-2'
-        - name: Build
-          run: npm run cdk diff
-          working-directory: ./lambda
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-and-test
+      - name: Configure AWS credentials
+        if: github.event.pull_request.head.repo.fork == false
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_READ_ONLY_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_READ_ONLY_ACCESS_KEY_SECRET }}
+          aws-region: us-west-2
+
+      - name: CDK Diff (Trusted PRs)
+        if: github.event.pull_request.head.repo.fork == false
+        env:
+          FORCE_COLOR: 0
+        run: |
+          set -o pipefail
+          bun cdk diff --method=template 2>&1 | tee cdk-diff.txt
+          truncate -s "<60000" cdk-diff.txt
+
+      - name: Post CDK Diff PR comment
+        if: github.event.pull_request.head.repo.fork == false && always() && hashFiles('cdk-diff.txt') != ''
+        uses: marocchino/sticky-pull-request-comment@v4
+        with:
+          hide_and_recreate: true
+          hide_classify: "OUTDATED"
+          header: cdk-diff
+          path: cdk-diff.txt
+          message: |
+            ### AWS CDK Diff
+            <details><summary>Click to expand diff output</summary>
+
+            ```diff
+            {{{content}}}
+            ```
+            </details>
+
+      - name: CDK Synth (Fork PRs)
+        if: github.event.pull_request.head.repo.fork == true
+        run: bun cdk synth
