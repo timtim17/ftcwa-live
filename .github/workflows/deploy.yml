@@ -18,7 +18,7 @@ jobs:
     env:
       FORCE_COLOR: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-and-test
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v4.0.1
